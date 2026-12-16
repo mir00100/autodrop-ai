@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>AutoDrop AI — Control Center</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d2e;--panel2:#1a2940;--line:#293951;--txt:#edf3fb;--muted:#9fb0c5;--green:#37c98b;--amber:#f5bd55;--red:#ef7474}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#101b2e,#08101d);color:var(--txt);font:15px system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:980px;margin:auto;padding:18px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px}.logo{width:44px;height:44px;border-radius:14px;background:#203957;display:grid;place-items:center;font-size:24px}
+h1{font-size:20px;margin:0}small,.muted{color:var(--muted)}button,input,select,textarea{font:inherit}
+button{border:1px solid var(--line);background:var(--panel2);color:var(--txt);padding:10px 13px;border-radius:11px;cursor:pointer}
+button.primary{background:#176c50;border-color:#258b68}button.danger{background:#512b35;border-color:#7e3d4b}
+button:disabled{opacity:.45;cursor:not-allowed}
+nav{display:flex;gap:7px;overflow:auto;padding:15px 0}nav button.active{border-color:var(--green);background:#153c39}
+h2{font-size:18px;margin:18px 0 10px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.card{background:rgba(18,29,46,.96);border:1px solid var(--line);border-radius:16px;padding:15px}
+.stat{font-size:27px;font-weight:750;margin-top:6px}.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.badge{display:inline-block;padding:4px 9px;border-radius:20px;font-size:12px;background:#293951;color:#dce8f7}
+.badge.ok{background:#174b3b;color:#8ce4bc}.badge.wait{background:#51401e;color:#ffdb8e}.badge.no{background:#512b35;color:#ffb0b0}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+label{display:block;color:var(--muted);font-size:13px;margin:10px 0 5px}
+input,select,textarea{width:100%;background:#0c1727;border:1px solid var(--line);color:var(--txt);padding:11px;border-radius:10px}
+textarea{min-height:90px;resize:vertical}.hidden{display:none!important}
+.notice{border-right:3px solid var(--amber);padding:10px 12px;background:#282318;border-radius:8px;color:#f6dfad;font-size:13px;line-height:1.7}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+footer{color:var(--muted);font-size:12px;margin:25px 0 8px;text-align:center}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.wrap{padding:13px}.stat{font-size:24px}}
+</style>
+</head>
+<body><main class="wrap">
+<header class="top">
+ <div class="brand"><div class="logo">🤖</div><div><h1>AutoDrop AI</h1><small>Human-approved dropshipping workspace · v0.1</small></div></div>
+ <button id="langBtn">English</button>
+</header>
+<nav id="nav">
+ <button data-tab="home" class="active">داشبورد</button><button data-tab="products">محصولات</button><button data-tab="orders">سفارش‌ها</button><button data-tab="profit">محاسبه سود</button><button data-tab="settings">تنظیمات</button>
+</nav>
+<section id="home">
+ <h2 data-fa="خلاصه فروشگاه" data-en="Store overview">خلاصه فروشگاه</h2>
+ <div class="grid">
+  <div class="card"><small data-fa="محصولات پیشنهادی" data-en="Suggested products">محصولات پیشنهادی</small><div class="stat" id="productCount">1</div></div>
+  <div class="card"><small data-fa="در انتظار تأیید" data-en="Awaiting approval">در انتظار تأیید</small><div class="stat" id="pendingCount">1</div></div>
+  <div class="card"><small data-fa="سفارش‌های ثبت‌شده" data-en="Orders recorded">سفارش‌های ثبت‌شده</small><div class="stat" id="orderCount">0</div></div>
+  <div class="card"><small data-fa="سود ثبت‌شده" data-en="Recorded profit">سود ثبت‌شده</small><div class="stat">$0</div></div>
+ </div>
+ <h2 data-fa="وضعیت اتصال‌ها" data-en="Integrations">وضعیت اتصال‌ها</h2>
+ <div class="card">
+  <div class="row"><span>AI provider</span><span class="badge wait" data-fa="متصل نیست" data-en="Not connected">متصل نیست</span></div><hr>
+  <div class="row"><span>CJdropshipping</span><span class="badge wait" data-fa="متصل نیست" data-en="Not connected">متصل نیست</span></div><hr>
+  <div class="row"><span>HesabPay</span><span class="badge wait" data-fa="متصل نیست" data-en="Not connected">متصل نیست</span></div>
+ </div>
+ <p class="notice" data-fa="این نسخه فقط یک نمونه محلی است. اطلاعات در مرورگر همین دستگاه ذخیره می‌شود؛ هنوز به تأمین‌کننده، پرداخت یا مشتری واقعی وصل نیست." data-en="This is a local prototype. Data is stored in this browser on this device; it is not connected to suppliers, payments, or real customers.">این نسخه فقط یک نمونه محلی است. اطلاعات در مرورگر همین دستگاه ذخیره می‌شود؛ هنوز به تأمین‌کننده، پرداخت یا مشتری واقعی وصل نیست.</p>
+</section>
+<section id="products" class="hidden">
+ <div class="row"><h2 data-fa="پیشنهادهای محصول" data-en="Product proposals">پیشنهادهای محصول</h2><button id="addProduct">+ <span data-fa="افزودن محصول" data-en="Add product">افزودن محصول</span></button></div>
+ <div id="productList"></div>
+ <div class="card" id="productForm" hidden>
+  <h3 data-fa="محصول جدید" data-en="New product">محصول جدید</h3>
+  <label data-fa="نام محصول" data-en="Product name">نام محصول</label><input id="pName" placeholder="مثلاً نظم‌دهنده موتر">
+  <label data-fa="هزینه کالا ($)" data-en="Item cost ($)">هزینه کالا ($)</label><input id="pCost" type="number" min="0" step=".01" value="3">
+  <label data-fa="ارسال ($)" data-en="Shipping ($)">ارسال ($)</label><input id="pShip" type="number" min="0" step=".01" value="2">
+  <label data-fa="قیمت فروش ($)" data-en="Selling price ($)">قیمت فروش ($)</label><input id="pPrice" type="number" min="0" step=".01" value="10">
+  <div class="actions"><button class="primary" id="saveProduct" data-fa="ذخیره پیشنهاد" data-en="Save proposal">ذخیره پیشنهاد</button><button id="cancelProduct" data-fa="لغو" data-en="Cancel">لغو</button></div>
+ </div>
+</section>
+<section id="orders" class="hidden">
+ <h2 data-fa="مدیریت سفارش‌ها" data-en="Order management">مدیریت سفارش‌ها</h2>
+ <div class="card"><p data-fa="در نسخه اول سفارش واقعی دریافت نمی‌شود. پس از اتصال فرم سفارش امن و پایگاه داده، سفارش‌ها در این بخش نمایش داده می‌شوند." data-en="Real orders are not accepted in v0.1. Orders will appear here after a secure order form and database are connected.">در نسخه اول سفارش واقعی دریافت نمی‌شود. پس از اتصال فرم سفارش امن و پایگاه داده، سفارش‌ها در این بخش نمایش داده می‌شوند.</p><span class="badge wait" data-fa="اتصال لازم است" data-en="Integration required">اتصال لازم است</span></div>
+</section>
+<section id="profit" class="hidden">
+ <h2 data-fa="محاسبه‌گر سود" data-en="Profit calculator">محاسبه‌گر سود</h2>
+ <div class="card">
+  <label data-fa="قیمت کالا ($)" data-en="Product cost ($)">قیمت کالا ($)</label><input id="cost" type="number" min="0" step=".01" value="3">
+  <label data-fa="هزینه ارسال ($)" data-en="Shipping ($)">هزینه ارسال ($)</label><input id="ship" type="number" min="0" step=".01" value="2">
+  <label data-fa="کارمزد و سایر هزینه‌ها ($)" data-en="Fees and other costs ($)">کارمزد و سایر هزینه‌ها ($)</label><input id="fees" type="number" min="0" step=".01" value="1">
+  <label data-fa="قیمت فروش ($)" data-en="Selling price ($)">قیمت فروش ($)</label><input id="selling" type="number" min="0" step=".01" value="12">
+  <hr><div class="row"><b data-fa="سود تخمینی" data-en="Estimated profit">سود تخمینی</b><strong class="stat" id="profitResult">$6.00</strong></div>
+  <small data-fa="این فقط محاسبه بر اساس ارقام واردشده است، نه پیش‌بینی درآمد." data-en="This is arithmetic based on your inputs, not an income forecast.">این فقط محاسبه بر اساس ارقام واردشده است، نه پیش‌بینی درآمد.</small>
+ </div>
+</section>
+<section id="settings" class="hidden">
+ <h2 data-fa="تنظیمات فروشگاه" data-en="Store settings">تنظیمات فروشگاه</h2>
+ <div class="card">
+  <label data-fa="نام فروشگاه" data-en="Store name">نام فروشگاه</label><input id="storeName" value="Kabul Auto Deals">
+  <label data-fa="بازار هدف" data-en="Target market">بازار هدف</label><select id="market"><option>Afghanistan</option><option>USA</option><option>Europe</option><option>Both</option></select>
+  <label data-fa="بودجه آزمایشی ($)" data-en="Test budget ($)">بودجه آزمایشی ($)</label><input id="budget" type="number" value="75" min="0">
+  <button class="primary" id="saveSettings" data-fa="ذخیره تنظیمات" data-en="Save settings">ذخیره تنظیمات</button>
+  <hr><p class="notice" data-fa="قانون ایمنی: کلید API، رمز، PIN، OTP و اطلاعات بانکی را هرگز در این فایل یا مخزن عمومی GitHub وارد نکن. اتصال‌های واقعی باید از سمت سرور امن انجام شوند." data-en="Safety: Never put API keys, passwords, PINs, OTPs, or banking details in this file or a public GitHub repository. Real integrations must run securely server-side.">قانون ایمنی: کلید API، رمز، PIN، OTP و اطلاعات بانکی را هرگز در این فایل یا مخزن عمومی GitHub وارد نکن. اتصال‌های واقعی باید از سمت سرور امن انجام شوند.</p>
+ </div>
+</section>
+<footer>AutoDrop AI · Prototype only · No real purchases or payments</footer>
+</main>
+<script>
+const $=s=>document.querySelector(s);let lang="fa";
+let products=JSON.parse(localStorage.getItem("ad_products")||"null")||[{id:1,name:"Car windshield cleaning brush",cost:3,ship:2,price:10,status:"pending"}];
+function persist(){localStorage.setItem("ad_products",JSON.stringify(products));renderProducts();updateStats()}
+function updateStats(){$("#productCount").textContent=products.length;$("#pendingCount").textContent=products.filter(p=>p.status==="pending").length}
+function renderProducts(){
+ const root=$("#productList");root.innerHTML="";
+ products.forEach(p=>{const el=document.createElement("article");el.className="card";const status=p.status==="pending"?"در انتظار تأیید":p.status==="approved"?"تأیید شده":"رد شده";
+ el.innerHTML=`<div class="row"><b></b><span class="badge ${p.status==="approved"?"ok":p.status==="rejected"?"no":"wait"}">${status}</span></div><p class="muted"></p><div class="row"><span>Cost + shipping</span><b>$${(Number(p.cost)+Number(p.ship)).toFixed(2)}</b></div><div class="row"><span>Selling price</span><b>$${Number(p.price).toFixed(2)}</b></div><div class="row"><span>Estimated gross margin</span><b>$${(Number(p.price)-Number(p.cost)-Number(p.ship)).toFixed(2)}</b></div><div class="actions"><button class="primary">Approve</button><button class="danger">Reject</button></div>`;
+ el.querySelector("b").textContent=p.name;el.querySelector("p").textContent="Approval here is local only; it does not publish or order anything.";
+ const [yes,no]=el.querySelectorAll("button");yes.onclick=()=>{p.status="approved";persist()};no.onclick=()=>{p.status="rejected";persist()};root.append(el);
+ });updateStats();
+}
+function calc(){let n=id=>Math.max(0,Number($("#"+id).value)||0);$("#profitResult").textContent="$"+(n("selling")-n("cost")-n("ship")-n("fees")).toFixed(2)}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x===b));["home","products","orders","profit","settings"].forEach(id=>$("#"+id).classList.toggle("hidden",id!==b.dataset.tab))});
+$("#addProduct").onclick=()=>$("#productForm").hidden=false;$("#cancelProduct").onclick=()=>$("#productForm").hidden=true;
+$("#saveProduct").onclick=()=>{let name=$("#pName").value.trim();if(!name)return alert("Enter a product name");products.push({id:Date.now(),name,cost:Number($("#pCost").value)||0,ship:Number($("#pShip").value)||0,price:Number($("#pPrice").value)||0,status:"pending"});$("#pName").value="";$("#productForm").hidden=true;persist()};
+["cost","ship","fees","selling"].forEach(id=>$("#"+id).addEventListener("input",calc));
+$("#saveSettings").onclick=()=>{localStorage.setItem("ad_store",JSON.stringify({name:$("#storeName").value,market:$("#market").value,budget:$("#budget").value}));alert("Saved on this device.")};
+$("#langBtn").onclick=()=>{lang=lang==="fa"?"en":"fa";document.documentElement.lang=lang;document.documentElement.dir=lang==="fa"?"rtl":"ltr";$("#langBtn").textContent=lang==="fa"?"English":"دری";document.querySelectorAll("[data-fa]").forEach(el=>el.textContent=lang==="fa"?el.dataset.fa:el.dataset.en);document.querySelectorAll("nav button").forEach((b,i)=>b.textContent=lang==="fa"?["داشبورد","محصولات","سفارش‌ها","محاسبه سود","تنظیمات"][i]:["Dashboard","Products","Orders","Profit","Settings"][i]);renderProducts()};
+renderProducts();calc();
+</script></body></html>
