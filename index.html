@@ -78,6 +78,37 @@ input,select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px
 <p>این نسخه برای آزمایش داشبورد و تحلیل اولیه است. هنوز به فروشگاه، تأمین‌کننده، پرداخت یا ثبت سفارش واقعی وصل نیست.</p>
 <p>کلید Gemini و رمز دسترسی را فقط در بخش Secrets در Cloudflare نگه دارید؛ آن‌ها را در این صفحه یا در GitHub ننویسید.</p>
 </section>
+  <section class="panel" style="margin-top:16px">
+  <h2>مقایسه فروشندگان</h2>
+  <p class="muted">قیمت و هزینه ارسال فروشندگان را وارد کنید.</p>
+
+  <label>نام محصول</label>
+  <input id="supplierProduct" placeholder="مثلاً چراغ شارژی">
+
+  <label>نام فروشنده اول</label>
+  <input id="supplier1" placeholder="نام فروشنده">
+
+  <label>قیمت خرید اول</label>
+  <input id="price1" type="number" placeholder="قیمت">
+
+  <label>هزینه ارسال اول</label>
+  <input id="shipping1" type="number" placeholder="هزینه ارسال">
+
+  <label>نام فروشنده دوم</label>
+  <input id="supplier2" placeholder="نام فروشنده">
+
+  <label>قیمت خرید دوم</label>
+  <input id="price2" type="number" placeholder="قیمت">
+
+  <label>هزینه ارسال دوم</label>
+  <input id="shipping2" type="number" placeholder="هزینه ارسال">
+
+  <label>قیمت فروش محصول</label>
+  <input id="sellingPrice" type="number" placeholder="قیمت فروش">
+
+  <button onclick="compareSuppliers()">مقایسه فروشندگان</button>
+  <div id="supplierResult" style="margin-top:15px"></div>
+</section>
 </main>
 
 <script>
@@ -122,6 +153,38 @@ const b=Number(document.getElementById('buy').value||0);
 const f=Number(document.getElementById('fees').value||0);
 document.getElementById('profit').textContent='سود تقریبی: '+(s-b-f).toFixed(2);
 }
+  
+function compareSuppliers(){
+  const name1=document.getElementById('supplier1').value.trim()||'فروشنده اول';
+  const name2=document.getElementById('supplier2').value.trim()||'فروشنده دوم';
+
+  const price1=Number(document.getElementById('price1').value||0);
+  const shipping1=Number(document.getElementById('shipping1').value||0);
+  const price2=Number(document.getElementById('price2').value||0);
+  const shipping2=Number(document.getElementById('shipping2').value||0);
+  const selling=Number(document.getElementById('sellingPrice').value||0);
+
+  const total1=price1+shipping1;
+  const total2=price2+shipping2;
+
+  const result=document.getElementById('supplierResult');
+
+  if(price1<=0 || price2<=0){
+    result.textContent='لطفاً قیمت خرید هر دو فروشنده را وارد کنید.';
+    return;
+  }
+
+  const winner=total1<=total2?name1:name2;
+  const cheapest=Math.min(total1,total2);
+
+  result.innerHTML=
+    '<b>نتیجه مقایسه:</b><br>'+
+    name1+': هزینه کل '+total1.toFixed(2)+'<br>'+
+    name2+': هزینه کل '+total2.toFixed(2)+'<br><br>'+
+    '<b>فروشنده ارزان‌تر: '+winner+'</b><br>'+
+    'سود تقریبی با فروش: '+(selling-cheapest).toFixed(2);
+}
+
 </script>
 </body>
 </html>
