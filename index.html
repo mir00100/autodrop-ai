@@ -174,14 +174,22 @@ function compareSuppliers(){
     return;
   }
 
-  const winner=total1<=total2?name1:name2;
+  let winner;
+
+if(total1<total2){
+  winner='بهترین گزینه: '+name1;
+}else if(total2<total1){
+  winner='بهترین گزینه: '+name2;
+}else{
+  winner='هزینه هر دو فروشنده برابر است';
+}
   const cheapest=Math.min(total1,total2);
 
   result.innerHTML=
     '<b>نتیجه مقایسه:</b><br>'+
     name1+': هزینه کل '+total1.toFixed(2)+'<br>'+
     name2+': هزینه کل '+total2.toFixed(2)+'<br><br>'+
-    '<b>فروشنده ارزان‌تر: '+winner+'</b><br>'+
+    '<b>'+winner+'</b><br>'+
     'سود تقریبی با فروش: '+(selling-cheapest).toFixed(2);
 }
 
