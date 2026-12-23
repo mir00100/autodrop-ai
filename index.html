@@ -86,29 +86,20 @@ input,select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px
   <input id="supplierProduct" placeholder="مثلاً چراغ شارژی">
 
   <label>نام فروشنده اول</label>
-  <input id="supplier1" placeholder="نام فروشنده">
 
-  <label>قیمت خرید اول</label>
-  <input id="price1" type="number" placeholder="قیمت">
+<h3>مقایسه چندین فروشنده</h3>
 
-  <label>هزینه ارسال اول</label>
-  <input id="shipping1" type="number" placeholder="هزینه ارسال">
+<div id="supplierList"></div>
 
-  <label>نام فروشنده دوم</label>
-  <input id="supplier2" placeholder="نام فروشنده">
+<button onclick="addSupplierRow()">افزودن فروشنده جدید +</button>
 
-  <label>قیمت خرید دوم</label>
-  <input id="price2" type="number" placeholder="قیمت">
+<label>قیمت فروش محصول</label>
+<input id="sellingPrice" type="number" placeholder="قیمت فروش">
 
-  <label>هزینه ارسال دوم</label>
-  <input id="shipping2" type="number" placeholder="هزینه ارسال">
+<button onclick="compareSuppliers()">مقایسه فروشندگان</button>
 
-  <label>قیمت فروش محصول</label>
-  <input id="sellingPrice" type="number" placeholder="قیمت فروش">
+<div id="supplierResult" style="margin-top:15px"></div>
 
-  <button onclick="compareSuppliers()">مقایسه فروشندگان</button>
-  <div id="supplierResult" style="margin-top:15px"></div>
-</section>
 </main>
 
 <script>
@@ -154,45 +145,81 @@ const f=Number(document.getElementById('fees').value||0);
 document.getElementById('profit').textContent='سود تقریبی: '+(s-b-f).toFixed(2);
 }
   
-function compareSuppliers(){
-  const name1=document.getElementById('supplier1').value.trim()||'فروشنده اول';
-  const name2=document.getElementById('supplier2').value.trim()||'فروشنده دوم';
 
-  const price1=Number(document.getElementById('price1').value||0);
-  const shipping1=Number(document.getElementById('shipping1').value||0);
-  const price2=Number(document.getElementById('price2').value||0);
-  const shipping2=Number(document.getElementById('shipping2').value||0);
-  const selling=Number(document.getElementById('sellingPrice').value||0);
+function addSupplierRow(){
+  const list=document.getElementById('supplierList');
 
-  const total1=price1+shipping1;
-  const total2=price2+shipping2;
-
-  const result=document.getElementById('supplierResult');
-
-  if(price1<=0 || price2<=0){
-    result.textContent='لطفاً قیمت خرید هر دو فروشنده را وارد کنید.';
+  if(list.children.length>=10){
+    alert('حداکثر ۱۰ فروشنده مجاز است.');
     return;
   }
 
-  let winner;
+  const n=list.children.length+1;
+  const row=document.createElement('div');
 
-if(total1<total2){
-  winner='بهترین گزینه: '+name1;
-}else if(total2<total1){
-  winner='بهترین گزینه: '+name2;
-}else{
-  winner='هزینه هر دو فروشنده برابر است';
-}
-  const cheapest=Math.min(total1,total2);
+  row.style.marginBottom='15px';
+  row.innerHTML=`
+    <hr>
+    <b>فروشنده ${n}</b>
+    <input class="supplierName" placeholder="نام فروشنده">
+    <input class="supplierPrice" type="number" min="0" placeholder="قیمت خرید">
+    <input class="supplierShipping" type="number" min="0" placeholder="هزینه ارسال">
+  `;
 
-  result.innerHTML=
-    '<b>نتیجه مقایسه:</b><br>'+
-    name1+': هزینه کل '+total1.toFixed(2)+'<br>'+
-    name2+': هزینه کل '+total2.toFixed(2)+'<br><br>'+
-    '<b>'+winner+'</b><br>'+
-    'سود تقریبی با فروش: '+(selling-cheapest).toFixed(2);
+  list.appendChild(row);
 }
 
+function compareSuppliers(){
+  const rows=document.querySelectorAll('#supplierList > div');
+  const selling=Number(document.getElementById('sellingPrice').value||0);
+  const result=document.getElementById('supplierResult');
+
+  let suppliers=[];
+
+  for(const row of rows){
+    const name=row.querySelector('.supplierName').value.trim()||'فروشنده';
+    const price=Number(row.querySelector('.supplierPrice').value);
+    const shipping=Number(row.querySelector('.supplierShipping').value||0);
+
+    if(!Number.isFinite(price)||price<=0||!Number.isFinite(shipping)||shipping<0){
+      result.textContent='لطفاً قیمت خرید و هزینه ارسال را درست وارد کنید.';
+      return;
+    }
+
+    suppliers.push({
+      name,
+      total:price+shipping
+    });
+  }
+
+  if(suppliers.length===0){
+    result.textContent='لطفاً فروشنده اضافه کنید.';
+    return;
+  }
+
+  const lowest=Math.min(...suppliers.map(s=>s.total));
+  const best=suppliers.filter(s=>s.total===lowest);
+
+  let message='<b>نتیجه مقایسه:</b><br>';
+
+  suppliers.forEach(s=>{
+    message+=s.name+': هزینه کل '+s.total.toFixed(2)+'<br>';
+  });
+
+  message+='<br><b>';
+
+  if(best.length===1){
+    message+='بهترین گزینه: '+best[0].name;
+  }else{
+    message+='این فروشندگان هزینه برابر دارند: '+best.map(s=>s.name).join('، ');
+  }
+
+  message+='</b><br>سود تقریبی با بهترین قیمت: '+(selling-lowest).toFixed(2);
+
+  result.innerHTML=message;
+}
+addSupplierRow();
+addSupplierRow();
 </script>
 </body>
 </html>
