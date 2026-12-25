@@ -87,6 +87,16 @@ input,select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px
 
   <label>نام فروشنده اول</label>
 
+<hr>
+<h3>جستجوی تأمین‌کنندگان اینترنتی</h3>
+
+<label>نام محصول به انگلیسی</label>
+<input id="supplierSearchProduct" placeholder="مثلاً rechargeable camping light">
+
+<button onclick="searchSuppliers()">جستجوی تأمین‌کنندگان</button>
+
+<div id="supplierSearchResult" style="margin-top:15px"></div>
+
 <h3>مقایسه چندین فروشنده</h3>
 
 <div id="supplierList"></div>
@@ -220,6 +230,29 @@ function compareSuppliers(){
 }
 addSupplierRow();
 addSupplierRow();
+  
+function searchSuppliers(){
+  const product=document.getElementById('supplierSearchProduct').value.trim();
+  const result=document.getElementById('supplierSearchResult');
+
+  if(!product){
+    result.textContent='لطفاً نام محصول را وارد کنید.';
+    return;
+  }
+
+  const q=encodeURIComponent(product);
+
+  result.innerHTML=`
+    <p>لینک‌های جستجوی محصول "${product}" در سایت‌های تأمین‌کننده:</p>
+    <ul>
+      <li><a href="https://www.alibaba.com/trade/search?SearchText=${q}" target="_blank">جستجو در Alibaba</a></li>
+      <li><a href="https://www.aliexpress.com/w/wholesale-${q}.html" target="_blank">جستجو در AliExpress</a></li>
+      <li><a href="https://cjdropshipping.com/search.html?key=${q}" target="_blank">جستجو در CJdropshipping</a></li>
+    </ul>
+    <p>قیمت، موجودی و هزینه ارسال را در سایت فروشنده بررسی کن؛ این لینک‌ها فقط جستجو را باز می‌کنند و هنوز اطلاعات زنده را خودکار دریافت نمی‌کنند.</p>
+  `;
+}
+
 </script>
 </body>
 </html>
